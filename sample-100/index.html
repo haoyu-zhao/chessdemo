@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e35">
+<meta name="description" content="Explore 100 annotated chess positions from four books, with move previews, original explanations, and 24 chess concepts.">
+<title>Chess Atlas · 100 Annotated Positions</title>
+<link rel="icon" type="image/svg+xml" href="assets/pieces/wN.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Chess Atlas home"><span class="brand-icon"><img src="assets/pieces/wN.svg" alt=""></span><span>CHESS ATLAS<small>ANNOTATED POSITION EXPLORER</small></span></a>
+  <div class="top-actions"><span class="dataset-pill">DATA SAMPLE <b>100</b></span><button id="help-button" class="quiet">Quick guide</button><a class="button quiet" href="data/annotations_sample_100.json" download="annotations_sample_100.json">Download data</a></div>
+</header>
+<main>
+<section class="page-heading"><div><p class="eyebrow">THE POSITION COLLECTION</p><h1>Explore the ideas behind each move.</h1><p class="intro">100 annotated positions. Four chess books. One place to explore.</p></div><div class="collection-stats"><div><b>100</b><span>Positions</span></div><div><b>4</b><span>Source books</span></div><div><b>24</b><span>Concepts</span></div></div></section>
+<div class="workspace">
+<aside class="library panel" aria-label="Collection">
+  <div class="library-top"><div class="section-heading"><h2>Collection</h2><span id="result-count" class="count">100</span></div>
+  <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input id="search" type="search" placeholder="Search moves, ideas, players…" aria-label="Search positions"></label>
+  <label class="sr-only" for="book-filter">Source books</label><select id="book-filter"><option value="">All books</option></select>
+  <div class="filter-row"><label class="sr-only" for="concept-filter">Filter by concept</label><select id="concept-filter"><option value="">All concepts</option></select><label class="sr-only" for="turn-filter">Side to move</label><select id="turn-filter"><option value="">Either side</option><option value="w">White to move</option><option value="b">Black to move</option></select></div>
+  <div class="library-options"><button id="favorites-filter" class="text-button" aria-pressed="false">Saved only <span id="favorite-count">0</span></button><button id="reset-filter" class="text-button muted">Reset</button></div></div>
+  <nav id="position-list" class="position-list" aria-label="Choose a position"><p class="loading">Loading positions…</p></nav>
+  <div class="library-footer">Use <kbd>J</kbd> <kbd>K</kbd> to browse</div>
+</aside>
+<section id="viewer" class="viewer" aria-label="Position viewer" hidden>
+  <div class="position-header"><div><p class="eyebrow" id="position-book"></p><h2><span id="position-number"></span><span class="slash">/</span><span id="move-title"></span></h2></div><button id="favorite-button" class="icon-button" aria-label="Save position" aria-pressed="false"><span id="favorite-icon">☆</span></button></div>
+  <div class="board-stage"><div class="player-line"><span id="top-player"></span><span id="board-state" class="state-label"></span></div><div id="board-wrap" class="board-wrap"><div id="board" class="board" role="img"></div><svg id="board-overlay" class="board-overlay" viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="move-head" markerWidth="3.4" markerHeight="3.4" refX="2.6" refY="1.7" orient="auto"><path d="M0,0 L3.4,1.7 L0,3.4 Z" fill="#df941c"/></marker></defs><line id="move-arrow" stroke="#df941c" stroke-width="12" stroke-linecap="round" marker-end="url(#move-head)" opacity=".9"/></svg></div><div class="player-line bottom-player"><span id="bottom-player"></span><span id="turn-label"></span></div></div>
+  <div class="board-controls"><div class="segmented" role="group" aria-label="Preview the move"><button id="before-button" aria-pressed="true">Before move</button><button id="after-button" aria-pressed="false">After move <span id="after-san"></span></button></div><button id="flip-button" class="quiet" title="Flip board (F)">Flip board</button></div>
+  <div class="board-caption"><label><input type="checkbox" id="arrow-toggle" checked> Show move arrow</label><span id="move-detail"></span></div>
+  <div class="position-navigation"><button id="prev-button" class="quiet">Previous</button><label class="jump-label">Go to <input id="jump-input" type="number" min="1" max="100" aria-label="Jump to position number"> / 100</label><button id="next-button" class="primary">Next position</button></div>
+</section>
+<aside id="details" class="details" aria-label="Position details" hidden>
+  <section class="explanation panel"><div class="section-heading"><h2>The idea behind the move</h2><span class="small-label">BOOK EXPLANATION</span></div><div class="featured-move"><span id="detail-move"></span><div><b id="detail-turn"></b><small>Annotated move</small></div></div><div id="explanation-text" class="prose" lang="en"></div></section>
+  <section class="concept-panel panel"><div class="section-heading"><h2>Concept labels</h2><span id="concept-count" class="small-label"></span></div><div id="active-concepts" class="concept-tags"></div><details class="all-concepts"><summary>View all 24 concepts</summary><div id="all-concepts" class="concept-grid"></div></details></section>
+  <section class="source-panel panel"><div class="section-heading"><h2>Book & source</h2><span class="small-label" id="source-page"></span></div><h3 id="source-book"></h3><p id="source-reference"></p><details class="raw-details"><summary>FEN & original record</summary><p class="field-label">Original FEN</p><code id="fen-text"></code><button id="copy-fen" class="text-button">Copy FEN</button><p class="field-label">Sample provenance</p><p id="source-mapping" class="mapping"></p><div class="raw-actions"><button id="download-record" class="text-button">Download record</button><a href="data/sample_manifest.json" download="sample_manifest.json">Sample manifest</a></div></details></section>
+  <button id="share-button" class="share-button">Copy position link</button>
+</aside>
+<div id="empty-state" class="empty-state panel" hidden><span>⌕</span><h2>No matching positions</h2><p>Try a different search, or reset the book and concept filters.</p><button id="empty-reset" class="primary">Show all 100 positions</button></div>
+</div>
+<footer><span>Original annotations preserved · 25 randomly sampled positions per book</span><a href="../annotate/">Annotation Studio</a><span>Saved positions stay in this browser <span class="footer-divider">/</span> <a href="assets/LICENSE-chess-pieces.txt">Piece artwork license</a></span></footer>
+</main>
+<div id="toast" role="status" class="toast" hidden></div>
+<dialog id="help-dialog"><div class="section-heading"><h2>A quick guide</h2><button id="close-help" class="quiet" aria-label="Close guide">Close</button></div><p>Each sample contains a position, an annotated move, the original explanation, and concept labels. Switch between the position before and after the move. All 100 moves have been checked for legality.</p><ul><li>Filter by book, concept, or side to move. Search by number, player, explanation, or move.</li><li>Click a concept label to find other positions with the same idea.</li><li>Save interesting positions to revisit in the same browser.</li><li>Share a position link to preserve its number, board orientation, and before/after state.</li></ul><div class="shortcuts"><span><kbd>J</kbd> / <kbd>↓</kbd> Next position</span><span><kbd>K</kbd> / <kbd>↑</kbd> Previous</span><span><kbd>Space</kbd> Before / after</span><span><kbd>F</kbd> Flip board</span><span><kbd>/</kbd> Search</span></div><p class="help-note">The explanations and labels come from the supplied dataset. No engine evaluation has been added. The board replays the single annotated move; further variations are described in the original text.</p></dialog>
+</body></html>

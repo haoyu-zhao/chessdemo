@@ -58,7 +58,7 @@
     <div class="backup-tools"><button id="export-local" class="text-button">下载本机全部标注</button><label class="text-button import-button" for="import-backup">导入 JSON 备份</label><input type="file" id="import-backup" accept=".json,application/json" hidden><span id="download-message" role="status"></span></div>
     <div id="records-list"></div>
   </section>
-  <footer><span>Chess Studio · 人工解释数据集</span><span>引擎推荐 · 人工解释 · <a href="../causal/">返回分析 demo</a></span><button id="connect" class="text-button">访问设置</button></footer>
+  <footer><span>Chess Studio · 人工解释数据集</span><span>引擎推荐 · 人工解释 · <a href="../causal/">返回分析 demo</a></span><a href="../sample-100/">Browse 100 book positions</a><button id="connect" class="text-button">访问设置</button></footer>
 </main>
 <dialog id="connection-dialog"><form id="connection-form"><div class="eyebrow">ANNOTATION COLLECTION</div><h2>打开邀请链接即可开始</h2><p>请使用分享按钮复制的完整链接。已有访问码，也可以在这里输入。</p><label for="access-code">访问码</label><input id="access-code" type="password" required autocomplete="current-password"><div id="login-error" class="error hidden" role="alert"></div><div class="dialog-actions"><button id="close-connection" type="button" class="secondary">先保留草稿</button><button class="primary" type="submit">开始标注</button></div></form></dialog>
 <dialog id="share-dialog"><h2>分享标注链接</h2><p>复制完整链接，收到的人打开即可开始。</p><input id="share-url" readonly aria-label="Invitation link"><div class="dialog-actions"><button id="copy-share" class="primary">复制链接</button><button id="close-share" class="secondary">关闭</button></div></dialog>

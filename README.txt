@@ -39,3 +39,14 @@ the missing explanation explicitly and keeps the Stockfish move.
 The API credential is held on the server and is never included in this repo.
 The Stockfish variant needs server CPU and a funded Gemini API credential.
 Stockfish: https://stockfishchess.org/ (engine runs on the server, not distributed here).
+
+ANNOTATED BOOK POSITIONS
+
+100-position browser: https://haoyu-zhao.github.io/chessdemo/sample-100/
+
+This separate, English-only static page browses data_sample_100.zip, preserving
+the original 100 annotations and sampling manifest. It includes book/concept
+filters, before/after move previews, local favorites, source details and share
+links. All moves and derived FENs were validated with python-chess. It requires
+no backend or invitation code. The existing annotation studio is unchanged
+apart from a navigation link to this collection.
