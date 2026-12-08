@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>Method · 棋局解释 Harness · Chess Studio</title>
+  <link rel="icon" href="../causal/static/pieces/wN.svg">
+  <link rel="stylesheet" href="../causal/static/style.css">
+  <link rel="stylesheet" href="./static/harness.css?v=12">
+  <script type="module" src="./static/harness-method.js?v=2"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../"><span class="brandmark">♞</span><span>Chess Studio</span></a><div> class="harness-header-links"><a class="quiet" href="./"><span class="t-zh">标注工作台</span><span class="t-en">Annotation Studio</span></a><button class="secondary" id="harness-language" type="button">English</button></div></header>
+<main class="harness method">
+  <nav class="harness-nav" aria-label="Harness 子页">
+    <a href="./harness-method.html" aria-current="page"><span class="t-zh">方法总览</span><span class="t-en">Method</span></a>
+    <a href="./harness.html"><span class="t-zh">着法解释</span><span class="t-en">Action Explanations</span></a>
+  </nav>
+  <div class="harness-intro">
+    <h1>From Search Evidence to Knowledge Internalization</h1>
+    <p><strong>Concept-guided Executable Knowledge Acquisition for Chess Reasoning</strong></p>
+    <p class="t-zh">从国际象棋决策的搜索证据出发，在结构化棋理概念的引导下发现、实现、验证和积累可执行知识，再将知识转化为决策解释。</p>
+    <p class="t-en">Use search evidence and a structured chess taxonomy to discover, implement, verify, and accumulate executable knowledge for decision explanations.</p>
+    <div class="harness-entry-actions">
+      <a class="primary" href="./harness.html?case=P13"><span class="t-zh">打开棋局解释</span><span class="t-en">Explore move explanations</span></a>
+      <a class="secondary" href="#knowledge-loop"><span class="t-zh">查看知识获取流程</span><span class="t-en">View the knowledge acquisition loop</span></a>
+    </div>
+  </div>
+  <section class="method-node framework-section" aria-labelledby="concept-space">
+    <h2 id="concept-space">Structured Chess Concept Space</h2>
+    <p class="t-zh">24 个高层概念 → 可扩展的可执行知识库。每个概念下可有多个局面、转移、轨迹和对比检测器。</p>
+    <p class="t-en">24 high-level concepts feed an expandable library of state, transition, trajectory, and contrastive detectors.</p>
+    <p class="taxonomy-formula" aria-label="K at step t is the set of parent concepts and executable detector sets">Kₜ = {(cᵢ, Fᵢ⁽ᵗ⁾)}ᵢ₌₁²⁴</p>
+    <p id="method-count" class="harness-subtle" aria-live="polite"></p>
+    <div id="method-taxonomy" class="taxonomy-grid"></div>
+  </section>
+
+  <section class="method-node framework-section" aria-labelledby="knowledge-loop">
+    <h2 id="knowledge-loop">Concept-guided Knowledge Acquisition</h2>
+    <p class="t-zh">搜索树和当前知识库分别输入概念提取。验证引导新的分支搜索、检测代码修正及重新执行。</p><p class="t-en">The search tree and current library independently feed extraction. Verification guides new searches, detector refinement, and re-execution.</p>
+    <div class="diagram-scroll" tabindex="0"><svg class="method-diagram" viewBox="0 0 880 790" role="img" aria-labelledby="harness-title harness-desc"><title id="harness-title">棋理知识获取闭环</title><desc id="harness-desc">The chess concept library and Stockfish tree independently feed extraction. Feedback links verification to search and coding, and library updates to detector execution.</desc><defs><marker id="harness-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#54765e"/></marker><marker id="harness-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#86652d"/></marker></defs>
+<rect x="180" y="22" width="370" height="62" rx="9" class="diagram-box"/><text x="365" y="49" class="diagram-label">Chess State &amp; Candidate Action</text><text x="365" y="71" class="diagram-sub">(sₜ, aₜ)</text>
+<path d="M365 84V121" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M692 70V91" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M758 154V250H705" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M440 190V218" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M440 284V312" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M440 378V405" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M440 471V512" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M440 578V605" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M440 670V699" class="diagram-arrow" marker-end="url(#harness-arrow)"/>
+<path d="M182 432H46V156H178" class="diagram-feedback" marker-end="url(#harness-back)"/>
+<path d="M182 456H118V347H178" class="diagram-feedback" marker-end="url(#harness-back)"/>
+<path d="M702 546H847V123H821" class="diagram-feedback" marker-end="url(#harness-back)"/>
+<rect x="566" y="10" width="252" height="60" rx="9" class="diagram-box"/><text x="692.0" y="37" class="diagram-label">24 High-level Concepts</text><text x="692.0" y="59" class="diagram-sub">Expandable executable detectors</text>
+<rect x="566" y="92" width="252" height="62" rx="9" class="diagram-box"/><text x="692.0" y="119" class="diagram-label">Executable Concept Library</text><text x="692.0" y="141" class="diagram-sub">Current library Kₜ</text>
+<rect x="180" y="124" width="370" height="66" rx="9" class="diagram-box"/><text x="365.0" y="151" class="diagram-label">01. Contrastive Tree Search</text><text x="365.0" y="173" class="diagram-sub">Stockfish · Supporting and contrasting lines</text>
+<rect x="180" y="219" width="522" height="65" rx="9" class="diagram-box"/><text x="441.0" y="246" class="diagram-label">02. Executable Concept Extraction</text><text x="441.0" y="268" class="diagram-sub">State, transition, trajectory and contrastive detectors</text>
+<rect x="180" y="313" width="522" height="65" rx="9" class="diagram-box"/><text x="441.0" y="340" class="diagram-label">03. Concept-guided Discovery &amp; Coding</text><text x="441.0" y="362" class="diagram-sub">Cross-position evidence → mechanism and Python code</text>
+<rect x="180" y="406" width="522" height="65" rx="9" class="diagram-box"/><text x="441.0" y="433" class="diagram-label">04. Executable Hypothesis Verification</text><text x="441.0" y="455" class="diagram-sub">Correctness · Validity · Decision relevance</text>
+<rect x="180" y="513" width="522" height="65" rx="9" class="diagram-box"/><text x="441.0" y="540" class="diagram-label">05. Knowledge Library Update</text><text x="441.0" y="562" class="diagram-sub">Add or refine a detector · Preserve provenance</text>
+<rect x="180" y="606" width="522" height="64" rx="9" class="diagram-box"/><text x="441.0" y="633" class="diagram-label">06. Evidence-grounded Decision Explanation</text><text x="441.0" y="655" class="diagram-sub">Recursive explanation and board-level verification</text>
+<rect x="180" y="700" width="522" height="65" rx="9" class="diagram-box"/><text x="441.0" y="727" class="diagram-label">Chess Reasoning Dataset</text><text x="441.0" y="749" class="diagram-sub">State · Action · Concepts · Mechanisms · Evidence · Explanation</text>
+<text x="110" y="113" class="diagram-loop">Counterexamples</text><text x="114" y="324" class="diagram-loop">Refine</text>
+<text x="822" y="495" class="diagram-loop">Re-run</text></svg></div>
+    <div class="framework-stages">
+      <article><h3>01. Contrastive Tree Search</h3><p class="t-zh">保留候选着法、对手应对、邻近偏离和强弱变例。评分接近时比较战略取舍。</p><p class="t-en">Retain candidates, replies, nearby deviations, and strong and weak lines. Compare trade-offs when scores are close.</p></article>
+      <article><h3>02. Executable Concept Extraction</h3><p class="t-zh">用 C<sub>K</sub>(s) 标注状态，对状态级属性比较 ΔC。分别执行着法、轨迹和候选对比检测器。</p><p class="t-en">Annotate states with C<sub>K</sub>(s), compare ΔC for state properties, and separately execute move, trajectory, and contrastive detectors.</p></article>
+      <article><h3>03. Concept-guided Discovery &amp; Coding</h3><p class="t-zh">比较多个独立棋局，找出已有检测器遗漏的机制。候选机制可关联多个高层概念。</p><p class="t-en">Compare multiple independent positions to discover missing mechanisms under one or more parent concepts.</p></article>
+      <article><h3>04. Executable Hypothesis Verification</h3><p class="t-zh">分别检查代码正确性、跨棋局语义一致性及决策相关性。搜索支持和反例，记录适用范围。</p><p class="t-en">Separate code correctness, cross-position validity, and decision relevance. Search for support and counterexamples to delimit applicability.</p></article>
+      <article><h3>05. Knowledge Library Update</h3><p class="t-zh">增加或修正通过验证的检测器，保留版本、局部假设与拒绝原因。更新后重新执行。</p><p class="t-en">Add or refine verified detectors, preserve versions and local hypotheses, and re-execute the updated library.</p></article>
+      <article><h3>06. Evidence-grounded Decision Explanation</h3><p class="t-zh">递归整合关键变例，核验棋盘与走法，生成针对 (sₜ, aₜ) 的解释和 24 维相关性标签。</p><p class="t-en">Summarize key variations recursively, verify boards and moves, and explain (sₜ, aₜ) with 24 decision-relevance labels.</p></article>
+    </div>
+    <a class="method-link" href="./harness.html?case=P13"><span class="t-zh">查看真实运行结果 →</span><span class="t-en">Inspect real runs →</span></a>
+  </section>
+  <section class="method-node framework-section" aria-labelledby="research-framework">
+    <h2 id="research-framework">Overall Research Framework</h2>
+    <div class="diagram-scroll" tabindex="0"><svg class="method-diagram" viewBox="0 0 880 625" role="img" aria-labelledby="research-title research-desc"><title id="research-title">国际象棋推理研究框架</title><desc id="research-desc">输入棋盘与着法。阶段一循环获取棋理知识并生成解释样本。阶段二计划通过训练把棋理内化到模型。</desc><defs><marker id="research-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#54765e"/></marker><marker id="research-back" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#86652d"/></marker></defs>
+<path d="M440 72V103" class="diagram-arrow" marker-end="url(#research-arrow)"/>
+<path d="M440 269V303" class="diagram-arrow" marker-end="url(#research-arrow)"/>
+<path d="M440 370V405" class="diagram-arrow" marker-end="url(#research-arrow)"/>
+<path d="M440 493V523" class="diagram-arrow" marker-end="url(#research-arrow)"/>
+<rect x="230" y="9" width="420" height="63" rx="9" class="diagram-box"/><text x="440.0" y="36" class="diagram-label">Chess State &amp; Candidate Actions</text><text x="440.0" y="58" class="diagram-sub">(sₜ, aₜ)</text>
+<rect x="100" y="104" width="680" height="165" rx="9" class="diagram-stage"/><text x="440.0" y="131" class="diagram-label">Stage I — Non-parametric Knowledge Acquisition</text><text x="440.0" y="153" class="diagram-sub">Concept-guided Knowledge Acquisition</text>
+<text x="440" y="188" class="diagram-label">Search → Discover → Verify → Update</text>
+<path d="M610 198V214H388V196" class="diagram-feedback" marker-end="url(#research-back)"/>
+<text x="440" y="247" class="diagram-sub">K₀ → K₁ → K₂ → … → Kₜ</text>
+<rect x="100" y="304" width="680" height="66" rx="9" class="diagram-box"/><text x="440.0" y="331" class="diagram-label">Evidence-grounded Chess Reasoning Dataset</text><text x="440.0" y="353" class="diagram-sub">State · Action · Concepts · Mechanisms · Evidence · Explanation</text>
+<rect x="100" y="406" width="680" height="87" rx="9" class="diagram-planned"/><text x="440.0" y="433" class="diagram-label">Stage II — Parametric Knowledge Internalization</text><text x="440.0" y="455" class="diagram-sub">θ₀ → Supervised / Preference Learning → θ* · Planned</text>
+<rect x="192" y="524" width="496" height="72" rx="9" class="diagram-planned"/><text x="440.0" y="551" class="diagram-label">Chess Reasoning LLM → Inference without the Harness</text><text x="440.0" y="573" class="diagram-sub">(sₜ, aₜ) → Explanation · Planned evaluation</text></svg></div>
+    <dl class="framework-levels">
+      <div><dt>State</dt><dd><span class="t-zh">检测棋理属性的对象</span><span class="t-en">Object of concept detection</span></dd></div>
+      <div><dt>Transition</dt><dd><span class="t-zh">分析落子引起的变化</span><span class="t-en">Changes introduced by a move</span></dd></div>
+      <div><dt>Trajectory</dt><dd><span class="t-zh">提供支持和对比证据</span><span class="t-en">Supporting and contrasting evidence</span></dd></div>
+      <div><dt>State–Action Pair</dt><dd><span class="t-zh">最终要解释的决策</span><span class="t-en">Decision to explain</span></dd></div>
+    </dl>
+    <p class="t-zh">第一阶段积累概念、检测程序和验证证据，模型参数保持固定。同一局面可对应多个着法解释。</p><p class="t-en">Stage I accumulates concepts, detector code, and verification evidence with fixed model parameters. A position may have several move explanations.</p>
+    <p class="t-zh"><strong>Stage II 尚未训练。</strong> 后续将使用未见棋局检验仅输入棋盘和目标着法时的解释能力。</p><p class="t-en"><strong>Stage II is planned.</strong> Future training and evaluation will test explanations on unseen board–move pairs.</p>
+  </section>
+
+  <section class="method-node framework-section" aria-labelledby="related">
+    <h2 id="related">Related Work</h2>
+    <p><a href="https://arxiv.org/pdf/2611.36459">TRACE-Chess</a> · <a href="https://arxiv.org/html/2610.23166v2">BinProp</a></p>
+  </section>
+</main>
+</body>
+</html>

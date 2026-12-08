@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>棋局解释 Harness · Chess Studio</title>
+  <link rel="icon" href="../causal/static/pieces/wN.svg">
+  <link rel="stylesheet" href="../causal/static/style.css">
+  <link rel="stylesheet" href="./static/harness.css?v=11">
+  <script type="module" src="./static/harness.js?v=12"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../"><span class="brandmark">♞</span><span>Chess Studio</span></a><div class="harness-header-links"><a class="quiet" href="./"><span class="t-zh">返回标注工作台</span><span class="t-en">Back to annotation</span></a><button class="secondary" id="harness-language" type="button">English</button></div></header>
+<main class="harness">
+  <nav class="harness-nav" aria-label="Harness 子页">
+    <a href="./harness-method.html">Method</a>
+    <a href="./harness.html" aria-current="page">Action Explanations</a>
+    <a id="decision-study-link" href="#decision-comparison" hidden><span class="t-zh">解释对比</span><span class="t-en">Explanation comparison</span></a>
+  </nav>
+  <div class="harness-intro">
+    <h1><span class="t-zh">每个着法的解释</span><span class="t-en">Action Explanations</span></h1>
+    <p><span class="t-zh">选一个着法，左边查看落子前后的棋盘，右边读这步棋的解释。</span><span class="t-en">Choose a move to see the board before and after it on the left and its explanation on the right.</span></p>
+  </div>
+  <div class="harness-tools">
+    <label><span class="t-zh">选一个棋题</span><span class="t-en">Choose a chess puzzle</span><select id="case"></select></label>
+    <p id="status" role="status">正在打开棋题…</p>
+  </div>
+  <section id="candidate-panel" class="harness-card candidate-panel" hidden aria-labelledby="candidate-title">
+    <h2 id="candidate-title">候选着法</h2>
+    <div id="alternatives" class="candidate-list"></div>
+  </section>
+  <section id="coach-pilot" class="harness-card coach-pilot" hidden aria-labelledby="coach-pilot-title">
+    <h2 id="coach-pilot-title"><span class="t-zh">解释示例</span><span class="t-en">Examples</span></h2>
+    <div id="coach-cases" class="coach-cases"></div>
+    <div class="coach-downloads">
+      <a id="training-download" href="./harness-data/coach/training.jsonl" download><span class="t-zh">解释样本 JSONL</span><span class="t-en">Explanation dataset JSONL</span></a>
+    </div>
+  </section>
+  <div id="results" class="harness-columns" hidden>
+    <section class="harness-card">
+      <h2><span class="t-zh">局面与着法</span><span class="t-en">State and transition</span></h2>
+      <div class="decision-transition" role="group" aria-label="落子前后的局面">
+        <button id="decision-before" class="secondary" type="button" aria-pressed="true"><span class="t-zh">落子前</span><span class="t-en">Before</span></button>
+        <span class="transition-move" id="action"></span><span class="transition-arrow" aria-hidden="true">→</span>
+        <button id="decision-after" class="secondary" type="button" aria-pressed="false"><span class="t-zh">落子后</span><span class="t-en">After</span></button>
+      </div>
+      <p id="decision-move-label" class="move-label"></p>
+      <div class="board-wrap"><div id="board" class="chessboard" role="img"></div></div>
+      <div class="board-heading board-caption"><span id="board-position" aria-live="polite"></span><span id="score"></span></div>
+      <details id="branch-replay">
+        <summary><span class="t-zh">回放搜索变例</span><span class="t-en">Replay search variations</span></summary>
+        <p class="harness-subtle">
+          <span class="t-zh">每个按钮是一条可能的后续走法。强线和弱线表示引擎在本次搜索中的相对评估。中途改走的变例展示换一步棋后可能发生什么。</span>
+          <span class="t-en">Each button shows one possible continuation. Strong and weak describe relative search results. A deviation changes a move partway through a line to show a possible consequence.</span>
+        </p>
+        <div id="lines" class="harness-lines"></div>
+        <div class="harness-playback">
+          <button id="start" class="secondary" type="button"><span class="t-zh">起始局面</span><span class="t-en">Start position</span></button><button id="prev" class="secondary" type="button"><span class="t-zh">上一步</span><span class="t-en">Previous</span></button>
+          <span id="ply" aria-live="polite"></span><button id="next" class="secondary" type="button"><span class="t-zh">下一步</span><span class="t-en">Next</span></button>
+        </div>
+      </details>
+      <details><summary><span class="t-zh">棋谱、评分与题目来源</span><span class="t-en">Notation, engine scores and puzzle source</span></summary><p id="notation-details"></p><p id="source"></p><pre id="fen"></pre></details>
+    </section>
+    <section class="harness-card">
+      <h2><span class="t-zh">解释与证据</span><span class="t-en">Explanation and evidence</span></h2>
+      <div id="knowledge-methods" class="knowledge-methods" role="group" aria-label="解释方法" hidden></div>
+      <p class="harness-subtle" id="metadata"></p>
+      <p id="verification-status" class="harness-subtle"></p>
+      <h3 id="decision-explanation-title"></h3>
+      <div id="decision-explanation" class="decision-explanation" aria-labelledby="decision-explanation-title" lang="en"></div>
+      <section id="replay-context" aria-labelledby="replay-title" class="replay-context">
+        <h3 id="replay-title"></h3>
+        <p id="replay-path" class="harness-subtle"></p>
+        <p id="replay-deviation" class="harness-subtle" hidden></p>
+        <ul id="replay-facts"></ul>
+        <p id="replay-empty" class="harness-subtle" hidden></p>
+      </section>
+      <section id="evidence-panel" aria-live="polite" hidden>
+        <h3><span class="t-zh">引用对应的证据</span><span class="t-en">Cited evidence</span></h3><p id="evidence-text"></p><code id="evidence-id"></code>
+      </section>
+      <div id="coach-details" hidden></div>
+      <div id="knowledge-details" hidden></div>
+      <div id="explanation-details">
+        <details id="claim-details"><summary><span class="t-zh">查看逐条核验的主张</span><span class="t-en">Claim-level verification</span></summary><div id="claims" lang="en"></div></details>
+        <h3><span class="t-zh">筛选出的 BinProp 概念</span><span class="t-en">Relevant executable concepts</span></h3>
+        <div id="concepts"></div>
+        <details><summary><span class="t-zh">核验状态与局限</span><span class="t-en">Verification and limitations</span></summary><ul id="limitations"></ul></details>
+      </div>
+    </section>
+  </div>
+  <section id="decision-comparison" class="harness-card decision-comparison" hidden aria-labelledby="decision-comparison-title">
+    <h2 id="decision-comparison-title"><span class="t-zh">同一步棋的三种解释</span><span class="t-en">Three explanations of the same move</span></h2>
+    <p class="harness-subtle"><span class="t-zh">同一个棋局、同一份搜索证据、同一个模型。以下保留模型原文。</span><span class="t-en">Same position, search evidence, and model. Outputs are shown verbatim.</span></p>
+    <div id="decision-comparison-grid"></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,6 +1,9 @@
-QUEEN CHESS DEMO
+CHESS STUDIO
 
-Queen version: https://haoyu-zhao.github.io/chessdemo/
+Homepage: https://haoyu-zhao.github.io/chessdemo/
+Chess Reasoning Harness: https://haoyu-zhao.github.io/chessdemo/annotate/harness-method.html
+Chess Annotation Studio: https://haoyu-zhao.github.io/chessdemo/annotate/
+Queen version: https://haoyu-zhao.github.io/chessdemo/queen.html
 Stockfish + Gemini version: https://haoyu-zhao.github.io/chessdemo/stockfish/
 
 This repository hosts the chess interface on GitHub Pages. Inference runs on
